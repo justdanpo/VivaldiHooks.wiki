@@ -174,6 +174,17 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 `vivaldi.jdhooks.insertWatcher`(**class**, `/*{settings:[], prefs:[]}*/` **params**)
 
 Расширяет класс `class` так, что он начинает следить за изменениями настроек (settings/prefs). Настройки, доступные из модуля `vivaldiSettings`, будут сохраняться в `this.state.jdVivaldiSettings.{keyname}`, настройки, доступные из `PrefsCache` - в `this.state.jdPrefs["{keyname}"]`. Пример:
+
+```javascript
+return vivaldi.jdhooks.insertWatcher(downloadTabWebpageContent,
+    {
+        settings: ["SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS"],
+        prefs: ["vivaldi.tabs.visible", "vivaldi.clock.mode"]
+    })
+```
+
+Внутри класса:
+
 ```javascript
 const val1 = this.state.jdVivaldiSettings.SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS
 const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
