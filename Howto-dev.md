@@ -178,7 +178,7 @@ Extends `class` to make it watch for settings/prefs changes. Settings (see modul
 const val1 = this.state.jdVivaldiSettings.SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS
 const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
 ```
-Don't pass function's result to React.createElement directly, store it as a constant outside of `render` or even your hooked class.
+Don't pass function's result to React.createElement directly, store it as a constant outside of `render` or even your hooked class. Use `_PrefKeys` module to access pref names.
 
 ## onUIReady
 `vivaldi.jdhooks.onUIReady`(**callback**)
