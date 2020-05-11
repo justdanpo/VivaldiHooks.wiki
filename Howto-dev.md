@@ -173,7 +173,19 @@ Warning: `require` may be called only from VivaldiHooks API callbacks or from fu
 ## insertWatcher
 `vivaldi.jdhooks.insertWatcher`(**class**, `/*{settings:[], prefs:[]}*/` **params**)
 
-Extends `class` to make it watch for settings/prefs changes. Settings (see module `vivaldiSettings`) will be available through `this.state.jdVivaldiSettings.{keyname}`, prefs (`PrefsCache`) - `this.state.jdPrefs["{keyname}"]`, i.e.
+Extends `class` to make it watch for settings/prefs changes. Settings (see module `vivaldiSettings`) will be available through `this.state.jdVivaldiSettings.{keyname}`, prefs (`PrefsCache`) - `this.state.jdPrefs["{keyname}"]`. Example:
+
+
+```javascript
+return vivaldi.jdhooks.insertWatcher(downloadTabWebpageContent,
+    {
+        settings: ["SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS"],
+        prefs: ["vivaldi.tabs.visible", "vivaldi.clock.mode"]
+    })
+```
+
+Inside class:
+
 ```javascript
 const val1 = this.state.jdVivaldiSettings.SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS
 const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
