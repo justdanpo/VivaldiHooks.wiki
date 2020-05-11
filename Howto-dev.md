@@ -4,6 +4,7 @@
   - [hookClass](#hookclass)
   - [hookModule](#hookmodule)
   - [require](#require)
+  - [insertWatcher](#insertwatcher)
   - [onUIReady](#onuiready)
   - [hookMember](#hookmember)
 - [React](#react)
@@ -111,7 +112,7 @@ Optional `description` parameter is put to "description" argument of `style` tag
 
 ## hookClass
 
-`vivaldi.jdhooks.hookClass`(**className**, `/*class => newClass*/` **callback**, `/*optional*/` **params** = {settings:[], prefs:[]})
+`vivaldi.jdhooks.hookClass`(**className**, `/*class => newClass*/` **callback**)
 
 The main function for overriding React-classes. `callback` function receives old (or overrided by another mod) class as argument and should return a new/updated one.
 
@@ -127,8 +128,6 @@ vivaldi.jdhooks.hookClass("find-in-page_FindInPage", cls => {
 	return newFindInPage
 })
 ```
-
-`params` argument is used when hooked class is passed to class wrappers `common_InsertPrefsCache` or `common_InsertVivaldiSettings`, in that case it should contain additional prefs/settings key names to watch for.
 
 ## hookModule
 `vivaldi.jdhooks.hookModule`(**moduleName**, `/*(moduleInfo, exports) => newExports*/` **callback**)
@@ -170,6 +169,16 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 When a module exports an object with a single member - `a` or `default` - `require` returns the member's value.
 
 Warning: `require` may be called only from VivaldiHooks API callbacks or from functions called only from these callbacs. This is because `require` forces module's dependencies to be initialized, so they may be loaded before mods calling hookModule for them.
+
+## insertWatcher
+`vivaldi.jdhooks.insertWatcher`(**class**, `/*{settings:[], prefs:[]}*/` **params**)
+
+Extends `class` to make it watch for settings/prefs changes. Settings (see module `vivaldiSettings`) will be available through `this.state.jdVivaldiSettings.{keyname}`, prefs (`PrefsCache`) - `this.state.jdPrefs["{keyname}"]`, i.e.
+```javascript
+const val1 = this.state.jdVivaldiSettings.SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS
+const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
+```
+Don't pass function's result to React.createElement directly, store it as a constant outside of `render` or even your hooked class.
 
 ## onUIReady
 `vivaldi.jdhooks.onUIReady`(**callback**)
