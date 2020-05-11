@@ -4,11 +4,11 @@
   - [hookClass](#hookclass)
   - [hookModule](#hookmodule)
   - [require](#require)
+  - [insertWatcher](#insertwatcher)
   - [onUIReady](#onuiready)
   - [hookMember](#hookmember)
 - [React](#react)
 - [Modules](#modules)
-- [React classes](#react-classes)
 
 # Vivaldi internals
 
@@ -112,7 +112,7 @@ vivaldi.jdhooks.addStyle(`
 
 ## hookClass
 
-`vivaldi.jdhooks.hookClass`(**className**, `/*class => newClass*/` **callback**, `/*optional*/` **params** = {settings:[], prefs:[]})
+`vivaldi.jdhooks.hookClass`(**className**, `/*class => newClass*/` **callback**)
 
 Основной метод для подмены поведения React-классов. Колбэк получает аргументом старый (или подменённый другим модом) класс, должен вернуть либо его, либо новый.
 
@@ -128,8 +128,6 @@ vivaldi.jdhooks.hookClass("find-in-page_FindInPage", cls => {
 	return newFindInPage
 })
 ```
-
-Если класс используется для создания компонента с помощью обёрток `common_InsertPrefsCache` или `common_InsertVivaldiSettings`, используется также параметр params со списком дополнительных значений, за которыми нужно следить.
 
 ## hookModule
 `vivaldi.jdhooks.hookModule`(**moduleName**, `/*(moduleInfo, exports) => newExports*/` **callback**)
@@ -171,6 +169,16 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 Если модуль экспортирует объект с одним единственным элементом - `a` или `default`, возвращается значение этого элемента.
 
 Внимание: `require` можно вызывать только из колбэков VivaldiHook API или из функций, вызываемых этими колбэками. Это связано с тем, что require вызывает принудительную инициализацию зависимых модулей, так что некоторые модули могут загрузиться раньше, чем какой-нибудь мод успел загрузиться и вызвать hookModule.
+
+## insertWatcher
+`vivaldi.jdhooks.insertWatcher`(**class**, `/*{settings:[], prefs:[]}*/` **params**)
+
+Расширяет класс `class` так, что он начинает следить за изменениями настроек (settings/prefs). Настройки, доступные из модуля `vivaldiSettings`, будут сохраняться в `this.state.jdVivaldiSettings.{keyname}`, настройки, доступные из `PrefsCache` - в `this.state.jdPrefs["{keyname}"]`. Пример:
+```javascript
+const val1 = this.state.jdVivaldiSettings.SHOW_DOWNLOADTAB_FOR_NEW_DOWNLOADS
+const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
+```
+Не передавайте результат этой функции напрямую в React.createElement directly, сохраняйте его вне метода `render`, а лучше вне перехваченного класса. Используйте модуль `_PrefKeys` для доступа к именам prefs.
 
 ## onUIReady
 `vivaldi.jdhooks.onUIReady`(**callback**)
