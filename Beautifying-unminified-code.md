@@ -44,7 +44,7 @@ constructor(...e) {
 }
 ```
 
-When an expression is used as a condition expression in `if`, initialization expression in `for`, as a return value etc, all subexpressions except the latest one should be moved out:
+When an expression is used as a condition expression in `if`, initialization expression in `for`, as a return value etc, all subexpressions except the latest one may be moved out:
 
 ```javascript
 return e[n] = 7, r.split("").forEach((function (e) {
