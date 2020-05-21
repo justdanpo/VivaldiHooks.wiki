@@ -1,3 +1,8 @@
+- [Beautifying unminified code](#beautifying-unminified-code)
+- [!0, !1](#0-1)
+- [Comma](#comma)
+- [&& and ||](#and)
+
 # Beautifying unminified code
 
 Webpack minifies javascript code to make it smaller and faster to parse. During that process minification plugin renames most of variables and functions to 1-2 character length names, removes comments and whitespaces.
