@@ -21,7 +21,7 @@ Expressions like
 ```javascript
 a, b, c
 ```
-are executed consequentially, the result is the latest subexpression. We can split such expressions into smaller separate expressions
+are executed consequentially, the result is the latest subexpression. We can split such expressions into smaller separate ones
 
 ```javascript
 constructor(...e) {
