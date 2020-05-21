@@ -9,7 +9,7 @@ Webpack minifies javascript code to make it smaller and faster to parse. During 
 
 Besides that it performs some more optimizations which sometimes change expressions order.
 
-При написании модов полезно оставлять их читаемыми и понятными, опишу некоторые преобразования, помогающие в этом.
+When creating mods its important to keep them readable and understandable, I'll describe some transformations which may help with this.
 
 # !0, !1
 
