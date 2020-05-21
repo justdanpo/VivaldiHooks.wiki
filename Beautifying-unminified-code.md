@@ -1,7 +1,7 @@
 - [Beautifying unminified code](#beautifying-unminified-code)
 - [!0, !1](#0-1)
 - [Comma](#comma)
-- [&& and ||](#and)
+- [&& and ||](#-and-)
 
 # Beautifying unminified code
 
