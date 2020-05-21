@@ -70,5 +70,5 @@ a && b && c || d //if (a && b) { c } else { d }
 a || b           //if (!a) { b }
 ```
 
-But don't do (or at least be careful) such transformatoins when the result of such expression is used (as a condition expression, return value, ...).
+But don't do (or at least be careful with) such transformatoins when the result of such expression is used (as a condition expression, return value, ...).
 
