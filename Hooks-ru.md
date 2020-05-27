@@ -77,7 +77,7 @@ Ctrl+среднеклик по странице для сброса масшта
 ![panel-right-toggle-button.js.png](images/hooks/panel-right-toggle-button.js.png)
 
 # progress-contrast.js
-Если цвета берутся со страницы, прогресс иногда сливается с фоном. чиним
+Если цвета берутся со страницы, прогресс иногда сливается с фоном. Чиним.
 
 # qc-close-tab.js
 В QuickCommands (F2) возле табов крестик для закрытия. Также работает Shift+Delete.
