@@ -7,4 +7,4 @@ The main one - `jdhooks.js` - controlls mods loading and provides mod developers
 See also
 
 * [Project's topic on Vivaldi forums](https://forum.vivaldi.net/topic/11298/vivaldihooks-more-useful-mods)
-* [Modifications category on Vivaldi forums](https://forum.vivaldi.net/category/52/modifications)
+* ["Modifications" category on Vivaldi forums](https://forum.vivaldi.net/category/52/modifications)
