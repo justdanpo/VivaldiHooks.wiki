@@ -89,6 +89,11 @@ Ctrl+среднеклик по странице для сброса масшта
 
 ![speeddial-shortcuts.js.png](images/hooks/speeddial-shortcuts.js.png)
 
+# speeddial-spacing.js
+Настраиваемые размеры и отступы элементов экспресс-панели
+
+![speeddial-spacing.js.png](images/hooks/speeddial-spacing.js.png)
+
 # statusbar-at-the-top.css
 Перемещает статусбар наверх
 

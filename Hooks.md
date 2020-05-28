@@ -89,6 +89,11 @@ Keyboard shortcuts for the first 9 SpeedDial items
 
 ![speeddial-shortcuts.js.png](images/hooks/speeddial-shortcuts.js.png)
 
+# speeddial-spacing.js
+Configurable Speed Dial items geometry
+
+![speeddial-spacing.js.png](images/hooks/speeddial-spacing.js.png)
+
 # statusbar-at-the-top.css
 Moves statusbar to the top
 
