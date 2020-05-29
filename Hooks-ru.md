@@ -9,7 +9,7 @@
 ![bookmarks-button.js.png](images/hooks/bookmarks-button.js.png)
 
 # cookiepassword-highlight.css
-Подсветка списка куков и паролей более удобная для удаления
+Подсветка списка куков более удобная для удаления
 
 ![cookiepassword-highlight.css.png](images/hooks/cookiepassword-highlight.css.png)
 

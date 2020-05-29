@@ -9,7 +9,7 @@ Bookmarks button in front of the address field or right click on "bookmarked" ic
 ![bookmarks-button.js.png](images/hooks/bookmarks-button.js.png)
 
 # cookiepassword-highlight.css
-Cookies/passwords lists highlightings adapted for deletion
+Cookies list highlightings adapted for deletion
 
 ![cookiepassword-highlight.css.png](images/hooks/cookiepassword-highlight.css.png)
 
