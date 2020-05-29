@@ -6,6 +6,8 @@ Addressfield autocomplete suggests domain first
 # bookmarks-button.js
 Bookmarks button in front of the address field or right click on "bookmarked" icon in the address field (depending on settings) to open bookmarks menu.
 
+Separate button is hidden when Horizontal Main Menu enabled.
+
 ![bookmarks-button.js.png](images/hooks/bookmarks-button.js.png)
 
 # cookiepassword-highlight.css

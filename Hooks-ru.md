@@ -6,6 +6,8 @@
 # bookmarks-button.js
 Меню закладок под специальной кнопкой перед полем ввода адреса либо, в зависимости от настроек, по правой кнопке на иконке закладок в поле адреса.
 
+Специальная кнопка (Separate button) прячется при классическом виде главного меню.
+
 ![bookmarks-button.js.png](images/hooks/bookmarks-button.js.png)
 
 # cookiepassword-highlight.css
