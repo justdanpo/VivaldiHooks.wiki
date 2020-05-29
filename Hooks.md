@@ -30,7 +30,7 @@ Disables annying feature "Populate Find in Page dialog with current page text se
 ![disable-VB-25302.js.png](images/hooks/disable-VB-25302.js.png)
 
 # download-tab.js
-Open download tab instead of side panel
+Open download tab instead of side panel. Depends on "Open Download Panel Automatically" option.
 
 ![download-tab.js.png](images/hooks/download-tab.js.png)
 
