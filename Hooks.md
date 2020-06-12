@@ -1,3 +1,32 @@
+- [autocomplete-domain.js](autocomplete-domainjs)
+- [bookmarks-button.js](bookmarks-buttonjs)
+- [cookiepassword-highlight.css](cookiepassword-highlightcss)
+- [create-tab-with-middle-click.css](create-tab-with-middle-clickcss)
+- [ctrl-middleclick-reset-zoom.js](ctrl-middleclick-reset-zoomjs)
+- [dev-dumpVivaldi.js](dev-dumpVivaldijs)
+- [disable-VB-25302.js](disable-VB-25302js)
+- [download-tab.js](download-tabjs)
+- [fix-graveaccent-hotkey.js](fix-graveaccent-hotkeyjs)
+- [focused-window-title-color.css](focused-window-title-colorcss)
+- [go-button.js](go-buttonjs)
+- [jdhooks-startup-settings.js](jdhooks-startup-settingsjs)
+- [loading.js](loadingjs)
+- [move-window-buttons-maximized.js](move-window-buttons-maximizedjs)
+- [multiline-tabs.css](multiline-tabscss)
+- [newtab-middleclick-pasteandgo.js](newtab-middleclick-pasteandgojs)
+- [panel-floating-toggle.js](panel-floating-togglejs)
+- [panel-right-toggle-button.js](panel-right-toggle-buttonjs)
+- [progress-contrast.js](progress-contrastjs)
+- [qc-close-tab.js](qc-close-tabjs)
+- [speeddial-downloads.js](speeddial-downloadsjs)
+- [speeddial-shortcuts.js](speeddial-shortcutsjs)
+- [speeddial-spacing.js](speeddial-spacingjs)
+- [statusbar-at-the-top.css](statusbar-at-the-topcss)
+- [tab-scroll-to-top.js](tab-scroll-to-topjs)
+- [tabspacing.css](tabspacingcss)
+- [tabstrip-dragndrop-text.js](tabstrip-dragndrop-textjs)
+- [unicode-url.js](unicode-urljs)
+- [zoom-control-wheel.js](zoom-control-wheeljs)
 # autocomplete-domain.js
 Addressfield autocomplete suggests domain first
 
@@ -85,6 +114,11 @@ Window colors taken from a webpage sometimes make progressbar invisible. The hoo
 Close tab button in QuickCommands (F2). Shift+Delete also works.
 
 ![qc-close-tab.js.png](images/hooks/qc-close-tab.js.png)
+
+# speeddial-downloads.js
+"Downloads" section in Speed Dial
+
+![speeddial-downloads.js.png](images/hooks/speeddial-downloads.js.png)
 
 # speeddial-shortcuts.js
 Keyboard shortcuts for the first 9 SpeedDial items
