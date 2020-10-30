@@ -151,7 +151,7 @@ vivaldi.jdhooks.hookModule("vivaldiSettings", (moduleInfo, exports) => {
 
 ## require
 
-`vivaldi.jdhooks.require`(**moduleId**)
+`vivaldi.jdhooks.require`(**moduleId**, **fullExports**)
 
 It returns exports of specified module. It accepts both integer value as module number (may be useful for debugging) and string value as module name. This is the main way to reuse Vivaldi components.
 
@@ -166,7 +166,7 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 })
 ```
 
-When a module exports an object with a single member - `a` or `default` - `require` returns the member's value.
+When a module exports an object containing a member `a` or `default` and `fullExports` argument is not set, `require` returns the member's value.
 
 Warning: `require` may be called only from VivaldiHooks API callbacks or from functions called only from these callbacs. This is because `require` forces module's dependencies to be initialized, so they may be loaded before mods calling hookModule for them.
 
