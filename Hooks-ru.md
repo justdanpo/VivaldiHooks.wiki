@@ -23,9 +23,12 @@
 - [speeddial-spacing.js](#speeddial-spacingjs)
 - [statusbar-at-the-top.css](#statusbar-at-the-topcss)
 - [tab-scroll-to-top.js](#tab-scroll-to-topjs)
+- [tab-size.js](#tab-sizejs)
 - [tabspacing.css](#tabspacingcss)
 - [tabstrip-dragndrop-text.js](#tabstrip-dragndrop-textjs)
+- [treeview-spacing.js](#treeview-spacingjs)
 - [unicode-url.js](#unicode-urljs)
+- [window-panel-tab-switched-actions.js](#window-panel-tab-switched-actionsjs)
 - [zoom-control-wheel.js](#zoom-control-wheeljs)
 # autocomplete-domain.js
 Автоподстановка в адресной строке предлагает сначала домен
@@ -138,16 +141,33 @@ Ctrl+среднеклик по странице для сброса масшта
 # tab-scroll-to-top.js
 Клик по активному табу для перемотки в начало страницы. Повторный клик для возврата. Отключите опцию "Сворачивать активную".
 
+# tab-size.js
+Настройка размеров вкладок. Несовместим с [multiline-tabs.css](#multiline-tabscss)
+
+![tab-size.js.png](images/hooks/tab-size.js.png)
+
 # tabspacing.css
 Убирает лишние отступы у табов в режимах, где они не нужны (native, табы снизу)
 
 # tabstrip-dragndrop-text.js
 Перетащить текст на панель вкладок для поиска
 
+# treeview-spacing.js
+Настройка высоты списков/деревьев
+
+![treeview-spacing.js.png](images/hooks/treeview-spacing.js.png)
+
 # unicode-url.js
 Декодирование национальных (кириллических) доменов
 
 ![unicode-url.js.png](images/hooks/unicode-url.js.png)
+
+# window-panel-tab-switched-actions.js
+Действия в боковой панели окон при переключении активной вкладки:
+- автоматическое раскрытие группы, в которой находится выбранная вкладка
+- автоматическое выделение выбранной вкладки
+
+Настраиваемо.
 
 # zoom-control-wheel.js
 Колесо и среднеклик над элементами управления масштабом меняет/сбрасывает масштаб

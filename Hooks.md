@@ -23,9 +23,12 @@
 - [speeddial-spacing.js](#speeddial-spacingjs)
 - [statusbar-at-the-top.css](#statusbar-at-the-topcss)
 - [tab-scroll-to-top.js](#tab-scroll-to-topjs)
+- [tab-size.js](#tab-sizejs)
 - [tabspacing.css](#tabspacingcss)
 - [tabstrip-dragndrop-text.js](#tabstrip-dragndrop-textjs)
+- [treeview-spacing.js](#treeview-spacingjs)
 - [unicode-url.js](#unicode-urljs)
+- [window-panel-tab-switched-actions.js](#window-panel-tab-switched-actionsjs)
 - [zoom-control-wheel.js](#zoom-control-wheeljs)
 # autocomplete-domain.js
 Addressfield autocomplete suggests domain first
@@ -138,16 +141,33 @@ Moves statusbar to the top
 # tab-scroll-to-top.js
 Click active tab to scroll to the top, click again to restore scroll position. Disable "Minimize Active Tab".
 
+# tab-size.js
+Configure tab sizes. Incompatible with [multiline-tabs.css](#multiline-tabscss)
+
+![tab-size.js.png](images/hooks/tab-size.js.png)
+
 # tabspacing.css
 Removes extra spacing in some cases (native window, tabs at the bottom)
 
 # tabstrip-dragndrop-text.js
 Drag-n-drop text to tabstrip for search
 
+# treeview-spacing.js
+Configure tree views' item height
+
+![treeview-spacing.js.png](images/hooks/treeview-spacing.js.png)
+
 # unicode-url.js
 National domains decoder
 
 ![unicode-url.js.png](images/hooks/unicode-url.js.png)
+
+# window-panel-tab-switched-actions.js
+Window panel actions on tab switch:
+- auto expanding tab group containing current tab
+- auto selection of current tab
+
+Configurable.
 
 # zoom-control-wheel.js
 Mouse wheel over Zoom control to change zoom, middleclick to reset
