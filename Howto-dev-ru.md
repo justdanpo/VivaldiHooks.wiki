@@ -6,7 +6,6 @@
   - [require](#require)
   - [insertWatcher](#insertwatcher)
   - [onUIReady](#onuiready)
-  - [hookMember](#hookmember)
 - [React](#react)
 - [Modules](#modules)
 
@@ -145,13 +144,15 @@ vivaldi.jdhooks.hookModule("vivaldiSettings", (moduleInfo, exports) => {
     }
     return exports
 })
+
+`hookModule` не рекомендуется использовать и он будет удалён в ближайшее время
 ```
 
 Модуль `vivaldiSettings` экспортирует объект, имеющий множество методов, один из которых - `getDefault` - возвращает значение по умолчанию для указанного параметра.
 
 ## require
 
-`vivaldi.jdhooks.require`(**moduleId**, **fullExports**)
+`vivaldi.jdhooks.require`(**moduleId**, **exportName**)
 
 Возвращает экспорт указанного модуля. Идентификатором модуля может быть как номер модуля (может быть полезно при отладке), так и строка с именем. Главный метод для переиспользования компонентов Vivaldi.
 
@@ -166,7 +167,16 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 })
 ```
 
-Если модуль экспортирует объект, содержащий член `a` или `default`, и аргумент `fullExports` не установлен, возвращается значение этого члена.
+Иногда модуль экспортирует несколько сущностей (например несколько модулей, объединенных webpack-плагином `ModuleConcatenationPlugin`). Для указания, какая из них требуется, используется параметр `exportName`. Значение по умолчанию "default".
+
+Если модуль экспортирует не объект, параметр игнорируется и `require` возвращает экспорты как есть.
+
+Если `exportName` = "*", `require` возвращает экспорты как есть.
+
+Если `exportName` совпадает с именем члена экспортов модуля, возвращается его значение.
+
+Если `exportName` = "default" и модуль экспортирует объект с единственным членом, возвращается значение члена.
+
 
 Внимание: `require` можно вызывать только из колбэков VivaldiHook API или из функций, вызываемых этими колбэками. Это связано с тем, что require вызывает принудительную инициализацию зависимых модулей, так что некоторые модули могут загрузиться раньше, чем какой-нибудь мод успел загрузиться и вызвать hookModule.
 
@@ -200,11 +210,6 @@ const val2 = this.state.jdPrefs["vivaldi.tabs.visible"]
 vivaldi.jdhooks.onUIReady(() => {
 	document.addEventListener("mouseup", event => {
 ```
-
-## hookMember
-`vivaldi.jdhooks.hookMember`(**object**, **memberName**, `/*(hookData, {oldarglist})=>{}*/` **cbBefore**, `/*(hookData, {oldarglist})=>{}*/` **cbAfter**)
-
-Устаревший метод, не рекомендуется к использованию. Использовался для вызова колбэка до и/или после выполнения заданного метода объекта. Если интересно, смотрите примеры из VivaldiHooks/misc/archive.
 
 # React
 

@@ -6,7 +6,6 @@
   - [require](#require)
   - [insertWatcher](#insertwatcher)
   - [onUIReady](#onuiready)
-  - [hookMember](#hookmember)
 - [React](#react)
 - [Modules](#modules)
 
@@ -145,13 +144,15 @@ vivaldi.jdhooks.hookModule("vivaldiSettings", (moduleInfo, exports) => {
     }
     return exports
 })
+
+`hookModule` is deprecated and will be removed in the nearest future
 ```
 
 `vivaldiSettings` module exports an object implementing several functions, one of them - `getDefault` - returns default value for a specified parameter.
 
 ## require
 
-`vivaldi.jdhooks.require`(**moduleId**, **fullExports**)
+`vivaldi.jdhooks.require`(**moduleId**, **exportName**)
 
 It returns exports of specified module. It accepts both integer value as module number (may be useful for debugging) and string value as module name. This is the main way to reuse Vivaldi components.
 
@@ -166,7 +167,16 @@ UrlFieldActions.go(["https://vivaldi.com"], {
 })
 ```
 
-When a module exports an object containing a member `a` or `default` and `fullExports` argument is not set, `require` returns the member's value.
+Sometimes a module exports several entities (i.e. several different modules combined by `ModuleConcatenationPlugin` webpack-plugin). `exportName` parameter allows to choose which of them is required. Default value is "default".
+
+If exported value is not an object the parameter is ignored and `require` returns the value as is.
+
+If `exportName` is equal to "*" `require` returns exported value as is.
+
+If `exportName` matches one of exported object's properties name `require` returns the property.
+
+If `exportName` is equal to "default" (or not specified) and a module exports an object with a single property `require` returns the property.
+
 
 Warning: `require` may be called only from VivaldiHooks API callbacks or from functions called only from these callbacs. This is because `require` forces module's dependencies to be initialized, so they may be loaded before mods calling hookModule for them.
 
@@ -174,7 +184,6 @@ Warning: `require` may be called only from VivaldiHooks API callbacks or from fu
 `vivaldi.jdhooks.insertWatcher`(**class**, `/*{settings:[], prefs:[]}*/` **params**)
 
 Extends `class` to make it watch for settings/prefs changes. Settings (see module `vivaldiSettings`) will be available through `this.state.jdVivaldiSettings.{keyname}`, prefs (`PrefsCache`) - `this.state.jdPrefs["{keyname}"]`. Example:
-
 
 ```javascript
 return vivaldi.jdhooks.insertWatcher(downloadTabWebpageContent,
@@ -201,11 +210,6 @@ Legacy method used for old style mods working through DOM event listeners. `call
 vivaldi.jdhooks.onUIReady(() => {
 	document.addEventListener("mouseup", event => {
 ```
-
-## hookMember
-`vivaldi.jdhooks.hookMember`(**object**, **memberName**, `/*(hookData, {oldarglist})=>{}*/` **cbBefore**, `/*(hookData, {oldarglist})=>{}*/` **cbAfter**)
-
-Legacy method, not recommended to use. In the past it had been used to call callbacks before/after some method. See examples from VivaldiHooks/misc/archive if you are interested.
 
 # React
 
