@@ -18,6 +18,7 @@
 - [panel-right-toggle-button.js](#panel-right-toggle-buttonjs)
 - [progress-contrast.js](#progress-contrastjs)
 - [qc-close-tab.js](#qc-close-tabjs)
+- [small-vert-pinned-tabs.js](#small-vert-pinned-tabsjs)
 - [speeddial-downloads.js](#speeddial-downloadsjs)
 - [speeddial-shortcuts.js](#speeddial-shortcutsjs)
 - [speeddial-spacing.js](#speeddial-spacingjs)
@@ -117,6 +118,11 @@ Ctrl+среднеклик по странице для сброса масшта
 В QuickCommands (F2) возле табов крестик для закрытия. Также работает Shift+Delete.
 
 ![qc-close-tab.js.png](images/hooks/qc-close-tab.js.png)
+
+# small-vert-pinned-tabs.js
+Компактное отображение закреплённых вкладок в вертикальных режимах панели вкладок.
+
+![small-vert-pinned-tabs.js.png](images/hooks/small-vert-pinned-tabs.js.png)
 
 # speeddial-downloads.js
 Секция "Загрузки" на экспресс-панели

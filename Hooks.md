@@ -18,6 +18,7 @@
 - [panel-right-toggle-button.js](#panel-right-toggle-buttonjs)
 - [progress-contrast.js](#progress-contrastjs)
 - [qc-close-tab.js](#qc-close-tabjs)
+- [small-vert-pinned-tabs.js](#small-vert-pinned-tabsjs)
 - [speeddial-downloads.js](#speeddial-downloadsjs)
 - [speeddial-shortcuts.js](#speeddial-shortcutsjs)
 - [speeddial-spacing.js](#speeddial-spacingjs)
@@ -117,6 +118,11 @@ Window colors taken from a webpage sometimes make progressbar invisible. The hoo
 Close tab button in QuickCommands (F2). Shift+Delete also works.
 
 ![qc-close-tab.js.png](images/hooks/qc-close-tab.js.png)
+
+# small-vert-pinned-tabs.js
+Small pinned tabs in vertical tab bar
+
+![small-vert-pinned-tabs.js.png](images/hooks/small-vert-pinned-tabs.js.png)
 
 # speeddial-downloads.js
 "Downloads" section in Speed Dial
